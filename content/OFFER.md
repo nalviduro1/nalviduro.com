@@ -3,7 +3,7 @@
 Fields marked TODO are Nalvi's to fill.
 
 ## One sentence
-I help owner-operators turn their vision into reality.
+I help entrepreneurs … (rotating, on the home page: shape a vision, build a plan, launch a product, hit their deadlines, stay on budget, streamline processes, manage risk, make sense of their data, keep teams aligned, turn ideas into reality).
 
 ## Who it's for
 - Owners who sell a service in person (events, production, hospitality) and need a site that books, sells, and follows up without them.

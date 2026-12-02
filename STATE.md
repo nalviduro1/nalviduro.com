@@ -1,4 +1,4 @@
-# STATE — nalviduro.com — as of 2026-11-02 (end of session)
+# STATE — nalviduro.com — as of 2026-12-02
 
 **Status:** live Next.js site on Railway (repo `nalviduro1/nalviduro.com`, deploys from `main`). The old static scaffold is merged in; `site/` is legacy and still in the repo, not deployed. Pushed through `d773128`; commits `0f952f8`, `29b3723` and this STATE commit are local only.
 
@@ -21,4 +21,5 @@
 - Is the Oct 4 Student Summit ever to be claimed? Briefs say Nalvi attended only.
 
 ## Done
+- 2026-12-02 — home h1 now "I help entrepreneurs" + rotating phrase (`RotatingText.tsx`, list `OFFER_PHRASES`); Comp Bio card shows an animated read pileup (`ReadPileup.tsx`); the BIOS walker clip moved to New Ventures and opens in a full-screen player on click (`VideoPop.tsx`). Uncommitted.
 - 2026-11-02 — scaffold; merged with the Next.js site; booking link (Google Calendar appointment schedule), email, prices; CLAUDE.md rewritten for Next.js/Railway; plan items 1, 3, 4, 5.

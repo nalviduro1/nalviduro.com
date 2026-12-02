@@ -2,7 +2,10 @@ import type { ReactNode } from 'react';
 import { CardAutoOpen } from './CardAutoOpen';
 import { ClipVideo } from './ClipVideo';
 import { DeliveryMix } from './DeliveryMix';
+import { ReadPileup } from './ReadPileup';
+import { RotatingText } from './RotatingText';
 import { Spotlight } from './Spotlight';
+import { VideoPop } from './VideoPop';
 
 /**
  * The page itself lives here (NalviPage.tsx) because Next allows a page file only
@@ -54,8 +57,21 @@ import { Spotlight } from './Spotlight';
  * the services page. It reads its contact links and project cards from here.
  */
 export const NAME = 'Nalvi Duro';
-// content/OFFER.md → "One sentence": who is helped and with what. The home <h1>.
-export const OFFER = 'I help owner-operators turn their vision into reality.';
+// content/OFFER.md → "One sentence": who is helped and with what. The home <h1>
+// is OFFER followed by one rotating phrase from OFFER_PHRASES.
+export const OFFER = 'I help entrepreneurs';
+export const OFFER_PHRASES: readonly string[] = [
+  'shape a vision',
+  'build a plan',
+  'launch a product',
+  'hit their deadlines',
+  'stay on budget',
+  'streamline processes',
+  'manage risk',
+  'make sense of their data',
+  'keep teams aligned',
+  'turn ideas into reality',
+];
 const ROLE =
   'Independent contractor for pipeline development, data analysis, project management and protein animation.';
 export const TAGLINE =
@@ -318,14 +334,14 @@ const DOORS: readonly Door[] = [
     label: 'Computational Biology',
     body: 'Pipelines from raw sequencing data to results a team can trust, and 3D animation of proteins from the deposited coordinates.',
     get: 'A workflow that runs on someone else’s machine, or a clip with every motion labeled by how it was obtained.',
-    video: BIOS_CELL.video,
+    figure: <ReadPileup />,
   },
   {
     href: VENTURES_HREF,
     label: 'New Ventures',
     body: 'Product owner and build partner for a new idea, from the first conversation to the first users.',
     get: 'A brief, a first version, and the decision record to keep it going.',
-    image: BIOS_CELL.figures?.[0],
+    video: BIOS_CELL.video,
   },
 ];
 const CLOSE_TITLE = 'Have something to build, analyse, run or show?';
@@ -394,7 +410,9 @@ export function NalviPage({ card = false }: { card?: boolean }) {
           <div className="nalvi-id">
             <div className="nalvi-heading">
               <p className="nalvi-eyebrow">{NAME}</p>
-              <h1 className="nalvi-name">{OFFER}</h1>
+              <h1 className="nalvi-name">
+                {OFFER} <RotatingText phrases={OFFER_PHRASES} />
+              </h1>
             </div>
             <Actions />
           </div>
@@ -454,20 +472,13 @@ export function NalviPage({ card = false }: { card?: boolean }) {
                       </a>
                     )}
                     {d.video && (
-                      <a
-                        href={d.href}
-                        className="nalvi-door-thumb"
-                        tabIndex={-1}
-                      >
-                        <ClipVideo
-                          src={d.video.src}
-                          poster={d.video.poster}
-                          width={d.video.width}
-                          height={d.video.height}
-                          label=""
-                          decorative
-                        />
-                      </a>
+                      <VideoPop
+                        src={d.video.src}
+                        poster={d.video.poster}
+                        width={d.video.width}
+                        height={d.video.height}
+                        label={d.video.caption}
+                      />
                     )}
                     {d.image && (
                       <a

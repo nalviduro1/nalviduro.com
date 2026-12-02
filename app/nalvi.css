@@ -1247,3 +1247,256 @@
     padding-bottom: 5rem;
   }
 }
+
+/* Home h1: "I help entrepreneurs" and, on its own line, one rotating phrase. */
+.nalvi-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.nalvi-rotate {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+.nalvi-rotate-word {
+  display: inline-block;
+  color: var(--nalvi-accent);
+  animation: nalvi-rotate-in 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes nalvi-rotate-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.6em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Computational Biology door: reads settling on a reference (ReadPileup.tsx). */
+.nalvi-pileup {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 0.9rem;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  --pu-a: var(--nalvi-accent);
+  --pu-c: var(--nalvi-pm);
+  --pu-g: var(--nalvi-po);
+  --pu-t: #ff7a90;
+}
+.nalvi-pileup .pu-bg {
+  fill: var(--nalvi-panel);
+}
+.nalvi-pileup .pu-eyebrow {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  fill: var(--nalvi-muted);
+}
+.nalvi-pileup .pu-eyebrow-r {
+  text-anchor: end;
+}
+.nalvi-pileup .pu-A {
+  fill: var(--pu-a);
+}
+.nalvi-pileup .pu-C {
+  fill: var(--pu-c);
+}
+.nalvi-pileup .pu-G {
+  fill: var(--pu-g);
+}
+.nalvi-pileup .pu-T {
+  fill: var(--pu-t);
+}
+.nalvi-pileup .pu-base {
+  opacity: 0.85;
+}
+.nalvi-pileup .pu-letter {
+  font-size: 7.5px;
+  font-weight: 700;
+  text-anchor: middle;
+  fill: var(--nalvi-bg);
+}
+.nalvi-pileup .pu-readbar {
+  fill: #2f4b82;
+}
+.nalvi-pileup .pu-rev {
+  fill: #4a3f7a;
+}
+.nalvi-pileup .pu-err {
+  opacity: 0.45;
+}
+.nalvi-pileup .pu-covbar {
+  fill: var(--nalvi-muted);
+  opacity: 0.55;
+  transform-box: fill-box;
+  transform-origin: bottom;
+}
+.nalvi-pileup .pu-covbar-var {
+  fill: var(--pu-t);
+  opacity: 0.9;
+}
+.nalvi-pileup .pu-varcol {
+  fill: var(--pu-t);
+  opacity: 0.08;
+}
+.nalvi-pileup .pu-tagtext {
+  font-size: 9px;
+  font-weight: 700;
+  text-anchor: middle;
+  fill: var(--pu-t);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nalvi-pileup .pu-read {
+    animation: pu-read 9s cubic-bezier(0.2, 0.7, 0.2, 1) infinite both;
+  }
+  .nalvi-pileup .pu-covbar {
+    animation: pu-cov 9s ease-out infinite both;
+  }
+  .nalvi-pileup .pu-tag,
+  .nalvi-pileup .pu-snv {
+    animation: pu-var 9s ease-in-out infinite both;
+  }
+  .nalvi-pileup .pu-varcol {
+    animation: pu-varcol 9s ease-in-out infinite both;
+  }
+}
+@keyframes pu-varcol {
+  0%,
+  38% {
+    opacity: 0;
+  }
+  46%,
+  88% {
+    opacity: 0.12;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes pu-read {
+  0% {
+    opacity: 0;
+    transform: translateX(60px);
+  }
+  10%,
+  88% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+@keyframes pu-cov {
+  0%,
+  22% {
+    transform: scaleY(0);
+  }
+  36%,
+  90% {
+    transform: scaleY(1);
+  }
+  100% {
+    transform: scaleY(0);
+  }
+}
+@keyframes pu-var {
+  0%,
+  38% {
+    opacity: 0;
+  }
+  46%,
+  88% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+/* New Ventures door: the clip opens in a full-screen player (VideoPop.tsx). */
+.nalvi-videopop {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+.nalvi-videopop video {
+  pointer-events: none;
+}
+.nalvi-videopop-play {
+  position: absolute;
+  right: 0.6rem;
+  bottom: 1.5rem;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  background: rgb(10 25 47 / 0.7);
+  color: var(--nalvi-accent);
+  opacity: 0.85;
+  transition:
+    opacity 0.2s,
+    transform 0.2s;
+}
+.nalvi-videopop:hover .nalvi-videopop-play,
+.nalvi-videopop:focus-visible .nalvi-videopop-play {
+  opacity: 1;
+  transform: scale(1.1);
+}
+.nalvi-videopop:focus-visible {
+  outline: 2px solid var(--nalvi-accent);
+  outline-offset: 4px;
+}
+.nalvi-player {
+  width: min(92vw, 80rem);
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--nalvi-text);
+  overflow: visible;
+}
+.nalvi-player::backdrop {
+  background: rgb(2 8 20 / 0.92);
+}
+.nalvi-player video {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 80vh;
+  border-radius: 0.375rem;
+  background: #000;
+}
+.nalvi-player-caption {
+  margin-top: 0.75rem;
+  color: var(--nalvi-muted);
+  font-size: 0.875rem;
+}
+.nalvi-player-close {
+  position: absolute;
+  top: -2.75rem;
+  right: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--nalvi-accent);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--nalvi-accent);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
